@@ -1,0 +1,3 @@
+module ALGORTIMO_BELLMAN_FORD
+
+go 1.26.2

@@ -1,7 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"ALGORTIMO_BELLMAN_FORD/algoritmo-sem-ciclo-negativo"
+)
 
 func main(){
-	fmt.Println("Olá mundo!")
+	sem_ciclo_negativo.Sem_ciclo_negativo()
 }
