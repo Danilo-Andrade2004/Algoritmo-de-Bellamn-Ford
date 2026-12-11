@@ -1,44 +1,32 @@
 package sem_ciclo_negativo
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func Sem_ciclo_negativo() {
 
-	vertices := []string{
-		"OLHO_D'ÁGUA",
-		"LAGOA_DA_PALHA",
-		"ALTO_DO_JUÁ",
-		"LAGOA_DO_CIPÓ",
-		"JUREMA",
-		"LAGOA_DO_PEIXE",
-		"MANDÚ",
-		"BOQUEIRÃO",
-		"PAPAGAIOS",
-		"TANQUE_DO_CHAPÉU",
+	arquivo, erro := os.Open("algoritmo-sem-ciclo-negativo/dados_grafo.txt")
+	if erro != nil {
+		fmt.Println("O arquivo não existe!")
 	}
-
-	arestas := [][]int{
-		{0, 3, 3},
-		{1, 0, 3},
-		{1, 2,-3},
-		{1, 6, 8},
-		{2, 4, 8},
-		{2, 5,12},
-		{2, 6, 4},
-		{3, 1, 6},
-		{4, 6,10},
-		{5, 3, 7},
-		{5, 4, 6},
-		{6, 7, 5},
-		{6, 9,-2},
-		{7, 1, 7},
-		{7, 9, 5},
-		{8, 6, 1},
-		{9, 8, 1},
+	defer arquivo.Close()
+	
+	vertices := make([]string, 10)
+	
+	for i := range vertices {
+    	fmt.Fscan(arquivo, &vertices[i])
+	}
+	
+	arestas := make([][]int, 17)
+	
+	for i := range arestas {
+    	arestas[i] = make([]int, 3)
+    	fmt.Fscan(arquivo, &arestas[i][0], &arestas[i][1], &arestas[i][2])
 	}
 
 	infinito := 999999
-
 	distancias := []int{
 		0, infinito, infinito, infinito, infinito,
 		infinito, infinito, infinito, infinito, infinito,
@@ -83,7 +71,6 @@ func Sem_ciclo_negativo() {
 
 	destino := 9
 	caminho := []int{}
-
 	atual := destino
 
 	for atual != -1 {

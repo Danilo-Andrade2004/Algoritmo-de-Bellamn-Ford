@@ -1,40 +1,29 @@
 package menor_caminho_por_todos_os_vertices
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func Menor_caminho_por_todos_os_vertices() {
 
-	vertices := []string{
-		"OLHO_D'ÁGUA",
-		"LAGOA_DA_PALHA",
-		"ALTO_DO_JUÁ",
-		"LAGOA_DO_CIPÓ",
-		"JUREMA",
-		"LAGOA_DO_PEIXE",
-		"MANDÚ",
-		"BOQUEIRÃO",
-		"PAPAGAIOS",
-		"TANQUE_DO_CHAPÉU",
+	arquivo, erro := os.Open("menor-caminho-por-todos-os-vertices/dados_grafo.txt")
+	if erro != nil {
+		fmt.Println("O arquivo não existe!")
 	}
-
-	arestas := [][]int{
-		{0, 3, 3},
-		{1, 0, 3},
-		{1, 2, -3},
-		{1, 6, 8},
-		{4, 2, -7},
-		{2, 5, 12},
-		{2, 6, 4},
-		{3, 1, 6},
-		{4, 6, 10},
-		{5, 3, 7},
-		{5, 4, 6},
-		{6, 7, 5},
-		{6, 8, 1},
-		{7, 1, 7},
-		{7, 9, 5},
-		{8, 9, -2},
-		{7, 8, 2},
+	defer arquivo.Close()
+	
+	vertices := make([]string, 10)
+	
+	for i := range vertices {
+    	fmt.Fscan(arquivo, &vertices[i])
+	}
+	
+	arestas := make([][]int, 17)
+	
+	for i := range arestas {
+    	arestas[i] = make([]int, 3)
+    	fmt.Fscan(arquivo, &arestas[i][0], &arestas[i][1], &arestas[i][2])
 	}
 
 	melhorCusto := 999999
