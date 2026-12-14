@@ -14,25 +14,21 @@ func Com_ciclo_negativo() {
 	defer arquivo.Close()
 	
 	vertices := make([]string, 10)
-	
 	for i := range vertices {
     	fmt.Fscan(arquivo, &vertices[i])
 	}
 	
 	arestas := make([][]int, 17)
-	
 	for i := range arestas {
     	arestas[i] = make([]int, 3)
     	fmt.Fscan(arquivo, &arestas[i][0], &arestas[i][1], &arestas[i][2])
 	}
 
 	infinito := 999999
-
 	distancias := []int{
 		0, infinito, infinito, infinito, infinito,
 		infinito, infinito, infinito, infinito, infinito,
 	}
-
 	predecessores := []int{-1, -1, -1, -1, -1, -1, -1, -1, -1, -1}
 
 	for i := 0; i < len(vertices)-1; i++ {
@@ -69,14 +65,13 @@ func Com_ciclo_negativo() {
         	inicio := atual
         	ciclo = append(ciclo, inicio)
         	atual = predecessores[inicio]
-				
+         
         	for atual != inicio {
             	ciclo = append(ciclo, atual)
             	atual = predecessores[atual]
         	}
 				
         	ciclo = append(ciclo, inicio)
-				
         	fmt.Println("Ciclo negativo encontrado:")
 				
         	for i := len(ciclo) - 1; i >= 0; i-- {
@@ -86,10 +81,9 @@ func Com_ciclo_negativo() {
             		fmt.Print(" -> ")
             	}
         	}
-				
+         
         	fmt.Println()
         	break
-        	
     	}
 	}
 	
@@ -114,6 +108,5 @@ func Com_ciclo_negativo() {
 			fmt.Print(" -> ")
 		}
 	}
-
 	fmt.Println("\nDistância total:", distancias[destino], "KM")
 }

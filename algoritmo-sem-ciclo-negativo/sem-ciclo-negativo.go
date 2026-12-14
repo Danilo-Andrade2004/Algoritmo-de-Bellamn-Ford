@@ -14,13 +14,11 @@ func Sem_ciclo_negativo() {
 	defer arquivo.Close()
 	
 	vertices := make([]string, 10)
-	
 	for i := range vertices {
     	fmt.Fscan(arquivo, &vertices[i])
 	}
 	
 	arestas := make([][]int, 17)
-	
 	for i := range arestas {
     	arestas[i] = make([]int, 3)
     	fmt.Fscan(arquivo, &arestas[i][0], &arestas[i][1], &arestas[i][2])
@@ -31,7 +29,6 @@ func Sem_ciclo_negativo() {
 		0, infinito, infinito, infinito, infinito,
 		infinito, infinito, infinito, infinito, infinito,
 	}
-
 	predecessores := []int{-1, -1, -1, -1, -1, -1, -1, -1, -1, -1}
 
 	for i := 0; i < len(vertices)-1; i++ {
@@ -78,13 +75,12 @@ func Sem_ciclo_negativo() {
 		atual = predecessores[atual]
 	}
 
-	fmt.Println("Menor caminho:")
+	fmt.Println("Menor caminho: ")
 	for i := len(caminho) - 1; i >= 0; i-- {
 		fmt.Print(vertices[caminho[i]])
 		if i > 0 {
 			fmt.Print(" -> ")
 		}
 	}
-
 	fmt.Println("\nDistância total:", distancias[destino], "KM")
 }
